@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<title>Hamster Crypto Clicker</title>
+
+<style>
+    /*
+    background: #0C151C
+    box: #122538
+    buttons: #3f5d79
+    text1: #E4E5EA
+    */
+    body {
+        background: #0C151C;
+        color: #E4E5EA;
+        font-family: Arial;
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    #hamster {
+        width: 200px;
+        cursor: pointer;
+        transition: 0.1s;
+    }
+
+    #hamster:active {
+        transform: scale(0.95);
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .box {
+        background: #122538;
+        width: 500px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 50px #6B99C3;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 18px;
+        cursor: pointer;
+
+        background: #3f5d79;
+        color: #E4E5EA;
+        border: none;
+        border-radius: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🎰Hamster Combat Clicker🎰</h1>
+
+    <h2>🪙Hamster monētas: <span id="coins">0</span></h2>
+    <h2>💵Dolāri: $<span id="money">0</span></h2>
+    <h2>⬆️Hamstera līmenis: <span id="level">1</span></h2>
+
+    <img id="hamster"
+    src="https://images.cryptorank.io/coins/hamster_kombat1727340368581.png" style="width: 50%; max-width: 500px;">
+    <button onclick="upgradeHamster()">
+        Uzlabot Hamsteri (<span id="upgradeCost">50</span>🪙) 
+    </button>
+    
+    <div>
+        <button onclick="buyNFT()">
+            Pirkt NFT (100🪙)
+        </button>
+
+        <button onclick="buyCrypto()">
+            Pirkt Kripto (50🪙)
+        </button>
+    </div>
+</div>
+<p id="text"></p>
+<script>
+
+    let coins = 0;
+    let money = 0;
+    let level = 1;
+    let clickPower = 1;
+    let upgradeCost = 50;
+
+    const coinsText = document.getElementById("coins");
+    const moneyText = document.getElementById("money");
+    const levelText = document.getElementById("level");
+    const upgradeCostText =
+    document.getElementById("upgradeCost");
+
+    const text = document.getElementById("text");
+
+    document.getElementById("hamster").onclick =
+    function() {
+
+        coins += clickPower;
+
+        update();
+    }
+
+    function buyNFT() {
+
+        if (coins < 100) {
+            text.innerText =
+            "Nepietiek monētu!";
+            return;
+        }
+
+        coins -= 100;
+
+        let chance = Math.random();
+
+        if (chance < 0.15) {
+
+            let profit =
+            Math.floor(Math.random() * 50000) + 10000;
+
+            money += profit;
+
+            text.innerText =
+            "NFT kļuva populārs! +" +
+            profit + "$";
+        }
+        else {
+
+            text.innerText =
+            "NFT bija scam 😭";
+        }
+
+        update();
+    }
+
+    function buyCrypto() {
+
+        if (coins < 50) {
+
+            text.innerText =
+            "Nepietiek monētu!";
+            return;
+        }
+
+        coins -= 50;
+
+        let chance = Math.random();
+
+        if (chance < 0.25) {
+
+            let profit =
+            Math.floor(Math.random() * 10000) + 1000;
+
+            money += profit;
+
+            text.innerText =
+            "Kripto pieauga! +" +
+            profit + "$";
+        }
+        else {
+
+            text.innerText =
+            "Kripto sabruka 💀";
+        }
+
+        update();
+    }
+
+    function upgradeHamster() {
+
+        if (coins < upgradeCost) {
+
+            text.innerText =
+            "Nepietiek monētu uzlabojumam!";
+            return;
+        }
+
+        coins -= upgradeCost;
+
+        level++;
+
+        clickPower++;
+
+        upgradeCost += 50;
+
+        text.innerText =
+        "Hamsters uzlabots!";
+        
+        update();
+    }
+
+    function update() {
+
+        coinsText.innerText = coins;
+
+        moneyText.innerText = money;
+
+        levelText.innerText = level;
+
+        upgradeCostText.innerText = upgradeCost;
+
+        if (money >= 1000000) {
+
+            alert("TU KĻUVI PAR MILJONĀRU!");
+        }
+    }
+
+</script>
+
+</body>
+</html>
