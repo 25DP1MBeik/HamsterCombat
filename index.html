@@ -2,15 +2,20 @@
 <html lang="lv">
 <head>
 <meta charset="UTF-8">
-<title>Hamster Combat Clicker</title>
+<title>Hamster Combat</title>
 
 <style>
     body {
         background: #0C151C;
         color: #E4E5EA;
-        font-family: Arial;
+        font-family: courier, monospace;
         text-align: center;
-        margin-top: 30px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
     }
 
     #hamster {
@@ -32,7 +37,7 @@
 
     .box {
         background: #122538;
-        width: 500px;
+        width: 580px;
         margin: auto;
         padding: 20px;
         border-radius: 15px;
@@ -42,6 +47,7 @@
         padding: 10px 20px;
         margin: 10px;
         font-size: 18px;
+        font-family: courier, monospace;
         cursor: pointer;
 
         background: #3f5d79;
@@ -56,29 +62,29 @@
 
 <div class="box">
 
-    <h1>🎰Hamster Combat Clicker🎰</h1>
+    <h1>Hamster Combat Clicker</h1>
 
-    <h2>🪙Hamster monētas: <span id="coins">0</span></h2>
-    <h2>💵Dolāri: $<span id="money">0</span></h2>
-    <h2>⬆️Hamstera līmenis: <span id="level">1</span></h2>
+    <h2>Hamster koini: 🪙<span id="coins">0</span></h2>
+    <h2>Dolāri: 💵<span id="money">0</span></h2>
+    <h2>Hamstera lvl: <span id="level">1</span></h2>
 
     <img id="hamster"
-    src="https://images.cryptorank.io/coins/hamster_kombat1727340368581.png" style="width: 50%; max-width: 500px;">
+    src="hamster.png" style="width: 50%; max-width: 500px;">
     <button onclick="upgradeHamster()">
-        Uzlabot Hamsteri (<span id="upgradeCost">50</span>🪙) 
+        +1 hamster lvl (<span id="upgradeCost">50</span>🪙) 
     </button>
     
     <div>
         <button onclick="buyNFT()">
-            Pirkt NFT (100🪙)
+            Nopirkt NFT (100🪙)
         </button>
 
         <button onclick="buyCrypto()">
-            Pirkt Kripto (50🪙)
+            Nopirkt Kriptu (50🪙)
         </button>
     </div>
+    <p id="text"></p>
 </div>
-<p id="text"></p>
 <script>
 
     let coins = 0;
@@ -178,11 +184,8 @@
         }
 
         coins -= upgradeCost;
-
         level++;
-
         clickPower++;
-
         upgradeCost += 50;
 
         text.innerText =
@@ -194,11 +197,8 @@
     function update() {
 
         coinsText.innerText = coins;
-
         moneyText.innerText = money;
-
         levelText.innerText = level;
-
         upgradeCostText.innerText = upgradeCost;
 
         if (money >= 100000) {
